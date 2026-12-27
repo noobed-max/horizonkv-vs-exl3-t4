@@ -4,9 +4,9 @@
 
 Includes the **first live NVIDIA CUDA T4 audit of `ashhart/HKV v0.4.1`'s vLLM v1 `KVConnector`** + `flash_decode_int8.cu`, a **Turing `sm_75` PyTorch GQA SDPA bugfix** (`3.56×` speedup / `-3.76 GiB` scratch VRAM), and a **`277.8 tok/s` MoE ceiling** on the exact same T4s.
 
-![KV Cache VRAM Scaling](assets/kv_scaling_700k.svg)
+![KV Cache VRAM Scaling](assets/kv_scaling_700k.png)
 
-![Real Decode Throughput on 2x T4](assets/speed_showdown_t4.svg)
+![Real Decode Throughput on 2x T4](assets/speed_showdown_t4.png)
 
 ---
 
@@ -85,8 +85,8 @@ First live GPU measurements of `horizonkv.vllm_connector.HorizonKVConnector` (De
 
 ```text
 ├── assets/
-│   ├── kv_scaling_700k.svg                  # KV cache footprint 48K -> 700K
-│   └── speed_showdown_t4.svg                # 260K showdown + T4 throughput ceiling
+│   ├── kv_scaling_700k.png                  # KV cache footprint 48K -> 700K (1600x900)
+│   └── speed_showdown_t4.png                # 262K showdown + T4 throughput ceiling (1600x900)
 ├── exllamav3/
 │   ├── setup_exl3_kaggle.py                 # ExLlamaV3 v1.7.6 setup on Kaggle sm_75 (torch 2.11+cu130)
 │   ├── bench_exl3_t4.py                     # Qwen3.8-27B TP=2: fp16 KV vs Q4 KV @ 262K + B=4/B=8
