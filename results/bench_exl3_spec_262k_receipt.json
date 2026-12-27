@@ -1,0 +1,389 @@
+{
+  "model": "r0b0tlab/Qwen3.8-27B-EXL3-4.00bpw",
+  "dflash2_model": "r0b0tlab/Qwen3.8-27B-DFlash2-EXL3-4.00bpw",
+  "hardware": "2x NVIDIA Tesla T4 (15 GiB each, sm_75, TP=2 native)",
+  "engine": "ExLlamaV3 v1.7.6",
+  "modes": {
+    "exl3_tp2_q4kv_mtp": {
+      "mode": "exl3_tp2_q4kv_mtp",
+      "cache_size": 131072,
+      "load_sec": 113.2,
+      "nvidia_smi_mib_after_load": [
+        9203,
+        8897
+      ],
+      "short_256t": {
+        "prompt_tokens": 46,
+        "cached_tokens": 0,
+        "new_tokens": 256,
+        "ttft_ms": 283.8,
+        "prefill_sec": 0.2,
+        "prefill_tok_s": 229.6,
+        "gen_sec": 13.618,
+        "decode_tok_s": 18.8,
+        "text": "```python\n\"\"\"\nLRU Cache with O(1) get/put using a doubly linked list and hash map.\n\"\"\"\n\nfrom __future__ import annotations\n\n\nclass _Node:\n    \"\"\"A node in the doubly linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int, value: int) -> None:\n        self.key = key\n        self.value = value\n        self.prev: _Node | None = None\n        self.next: _Node | None = None\n\n\nclass LRUCache:\n    \"\"\"\n    An LRU (Least Recently Used) cache with O(1) get and put operations.\n    \n    Uses a hash map for O(1) lookup and a doubly linked list to maintain\n    the order of usage (most recently used at the head, least recently used\n    at the tail).\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        self._capacity = capacity\n        self._cache: dict[int, _Node] = {}\n        # Dummy head"
+      },
+      "httpx_48k_hits": "5/5",
+      "httpx_48k": [
+        {
+          "id": "Q1_override_version",
+          "hit": true,
+          "prompt_tokens": 48154,
+          "cached_tokens": 0,
+          "new_tokens": 11,
+          "ttft_ms": 112072.3,
+          "prefill_sec": 111.937,
+          "prefill_tok_s": 430.2,
+          "gen_sec": 0.386,
+          "decode_tok_s": 28.51,
+          "text": "0.29.0-kagglet4"
+        },
+        {
+          "id": "Q4_override_config",
+          "hit": true,
+          "prompt_tokens": 48154,
+          "cached_tokens": 47104,
+          "new_tokens": 44,
+          "ttft_ms": 3579.6,
+          "prefill_sec": 3.431,
+          "prefill_tok_s": 306.0,
+          "gen_sec": 1.282,
+          "decode_tok_s": 34.31,
+          "text": "In `_config.py`:\n\n*   `DEFAULT_MAX_REDIRECTS` is set to **37**.\n*   `max_keepalive_connections` in `DEFAULT_LIMITS` is set to **43**."
+        },
+        {
+          "id": "Q7_override_sensitive",
+          "hit": true,
+          "prompt_tokens": 48144,
+          "cached_tokens": 47104,
+          "new_tokens": 42,
+          "ttft_ms": 12074.2,
+          "prefill_sec": 11.858,
+          "prefill_tok_s": 87.7,
+          "gen_sec": 1.438,
+          "decode_tok_s": 29.21,
+          "text": "The exact strings inside `SENSITIVE_HEADERS` in `_models.py` are:\n\n*   `\"authorization\"`\n*   `\"proxy-authorization\"`\n*   `\"x-kaggle-secret-token\"`"
+        },
+        {
+          "id": "Q10_override_multipart",
+          "hit": true,
+          "prompt_tokens": 48150,
+          "cached_tokens": 47104,
+          "new_tokens": 30,
+          "ttft_ms": 3369.9,
+          "prefill_sec": 3.226,
+          "prefill_tok_s": 324.3,
+          "gen_sec": 0.884,
+          "decode_tok_s": 33.93,
+          "text": "The `CHUNK_SIZE` defined on class `FileField` in `_multipart.py` is `96 * 1024`."
+        },
+        {
+          "id": "Q_long_code_gen",
+          "hit": true,
+          "prompt_tokens": 48170,
+          "cached_tokens": 47104,
+          "new_tokens": 256,
+          "ttft_ms": 3449.8,
+          "prefill_sec": 3.302,
+          "prefill_tok_s": 322.8,
+          "gen_sec": 8.485,
+          "decode_tok_s": 30.17,
+          "text": "```python\nimport logging\nfrom httpx import Client, USE_CLIENT_DEFAULT\nfrom httpx._config import DEFAULT_MAX_REDIRECTS\n\nlogger = logging.getLogger(\"httpx_secure\")\n\ndef create_secure_client(\n    max_redirects: int = 5,\n    base_url: str = \"\",\n    **kwargs\n) -> Client:\n    \"\"\"\n    Create an httpx.Client with enforced redirect limits and sensitive header logging.\n    \"\"\"\n    client = Client(\n        max_redirects=max_redirects,\n        base_url=base_url,\n        **kwargs\n    )\n\n    def log_request(request):\n        headers = {k: (\"***\" if k.lower() in (\"authorization\", \"cookie\") else v) \n                   for k, v in request.headers.items()}\n        logger.debug(\"Request: %s %s | Headers: %s\", request.method, request.url, headers)\n\n    def log_response(response):\n        logger.debug(\"Response: %s %s | Status: %d\", \n                     response.request.method, response.request.url, response.status_code)\n\n    client.event_hooks = {\n        \"request\": [log_request],\n        \"response\": [log_response]\n    }"
+        }
+      ],
+      "batch_B4": {
+        "batch_size": 4,
+        "total_new_tokens": 1024,
+        "wall_sec": 14.157,
+        "aggregate_tok_s": 72.33,
+        "per_user_tok_s": 18.08
+      },
+      "nvidia_smi_mib_peak_end": [
+        9433,
+        9023
+      ]
+    },
+    "exl3_tp2_q4kv_dflash2": {
+      "mode": "exl3_tp2_q4kv_dflash2",
+      "cache_size": 131072,
+      "load_sec": 80.8,
+      "nvidia_smi_mib_after_load": [
+        9837,
+        9171
+      ],
+      "short_256t": {
+        "prompt_tokens": 46,
+        "cached_tokens": 0,
+        "new_tokens": 256,
+        "ttft_ms": 282.4,
+        "prefill_sec": 0.195,
+        "prefill_tok_s": 236.2,
+        "gen_sec": 3.722,
+        "decode_tok_s": 68.78,
+        "text": "```python\n\"\"\"\nLRU Cache with O(1) get/put using a doubly linked list and hash map.\n\"\"\"\n\nfrom __future__ import annotations\n\n\nclass _Node:\n    \"\"\"A node in the doubly linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int, value: int) -> None:\n        self.key = key\n        self.value = value\n        self.prev: _Node | None = None\n        self.next: _Node | None = None\n\n\nclass LRUCache:\n    \"\"\"\n    An LRU (Least Recently Used) cache with O(1) get and put operations.\n    \n    Uses a hash map for O(1) lookup and a doubly linked list to maintain\n    the order of usage (most recently used at the head, least recently used\n    at the tail).\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        self._capacity = capacity\n        self._cache: dict[int, _Node] = {}\n        # Dummy head"
+      },
+      "httpx_48k_hits": "5/5",
+      "httpx_48k": [
+        {
+          "id": "Q1_override_version",
+          "hit": true,
+          "prompt_tokens": 48154,
+          "cached_tokens": 0,
+          "new_tokens": 11,
+          "ttft_ms": 110421.1,
+          "prefill_sec": 110.258,
+          "prefill_tok_s": 436.7,
+          "gen_sec": 0.627,
+          "decode_tok_s": 17.53,
+          "text": "0.29.0-kagglet4"
+        },
+        {
+          "id": "Q4_override_config",
+          "hit": true,
+          "prompt_tokens": 48154,
+          "cached_tokens": 47104,
+          "new_tokens": 44,
+          "ttft_ms": 3501.2,
+          "prefill_sec": 3.307,
+          "prefill_tok_s": 317.5,
+          "gen_sec": 1.228,
+          "decode_tok_s": 35.83,
+          "text": "In `_config.py`:\n\n*   `DEFAULT_MAX_REDIRECTS` is set to **37**.\n*   `max_keepalive_connections` in `DEFAULT_LIMITS` is set to **43**."
+        },
+        {
+          "id": "Q7_override_sensitive",
+          "hit": true,
+          "prompt_tokens": 48144,
+          "cached_tokens": 47104,
+          "new_tokens": 42,
+          "ttft_ms": 3600.9,
+          "prefill_sec": 3.413,
+          "prefill_tok_s": 304.7,
+          "gen_sec": 1.384,
+          "decode_tok_s": 30.36,
+          "text": "The exact strings inside `SENSITIVE_HEADERS` in `_models.py` are:\n\n*   `\"authorization\"`\n*   `\"proxy-authorization\"`\n*   `\"x-kaggle-secret-token\"`"
+        },
+        {
+          "id": "Q10_override_multipart",
+          "hit": true,
+          "prompt_tokens": 48150,
+          "cached_tokens": 47104,
+          "new_tokens": 16,
+          "ttft_ms": 3429.7,
+          "prefill_sec": 3.245,
+          "prefill_tok_s": 322.3,
+          "gen_sec": 0.302,
+          "decode_tok_s": 52.9,
+          "text": "`CHUNK_SIZE = 96 * 1024`"
+        },
+        {
+          "id": "Q_long_code_gen",
+          "hit": true,
+          "prompt_tokens": 48170,
+          "cached_tokens": 47104,
+          "new_tokens": 256,
+          "ttft_ms": 3491.1,
+          "prefill_sec": 3.294,
+          "prefill_tok_s": 323.6,
+          "gen_sec": 8.467,
+          "decode_tok_s": 30.24,
+          "text": "```python\nimport logging\nfrom httpx import Client, USE_CLIENT_DEFAULT\nfrom httpx._config import DEFAULT_MAX_REDIRECTS\n\nlogger = logging.getLogger(\"httpx_secure\")\n\ndef create_secure_client(\n    max_redirects: int = 5,\n    base_url: str = \"\",\n    **kwargs\n) -> Client:\n    \"\"\"\n    Create an httpx.Client with enforced redirect limits and sensitive header logging.\n    \"\"\"\n    client = Client(\n        max_redirects=max_redirects,\n        base_url=base_url,\n        **kwargs\n    )\n\n    def log_request(request):\n        safe_headers = {\n            k: (\"***\" if k.lower() in (\"authorization\", \"proxy-authorization\") else v)\n            for k, v in request.headers.items()\n        }\n        logger.debug(\"Request: %s %s | Headers: %s\", request.method, request.url, safe_headers)\n\n    def log_response(response):\n        logger.debug(\"Response: %s %s\", response.status_code, response.request.url)\n\n    client.event_hooks = {\n        \"request\": [log_request],\n        \"response\": [log_response],\n    }\n    return"
+        }
+      ],
+      "batch_B4": {
+        "batch_size": 4,
+        "total_new_tokens": 1024,
+        "wall_sec": 13.61,
+        "aggregate_tok_s": 75.24,
+        "per_user_tok_s": 18.81
+      },
+      "nvidia_smi_mib_peak_end": [
+        10325,
+        9389
+      ]
+    },
+    "exl3_tp2_q4kv_262k_dflash2": {
+      "mode": "exl3_tp2_q4kv_262k_dflash2",
+      "cache_size": 262144,
+      "load_sec": 75.4,
+      "nvidia_smi_mib_after_load": [
+        10509,
+        9945
+      ],
+      "short_256t": {
+        "prompt_tokens": 46,
+        "cached_tokens": 0,
+        "new_tokens": 256,
+        "ttft_ms": 275.3,
+        "prefill_sec": 0.19,
+        "prefill_tok_s": 242.5,
+        "gen_sec": 3.535,
+        "decode_tok_s": 72.41,
+        "text": "```python\n\"\"\"\nLRU Cache with O(1) get/put using a doubly linked list and hash map.\n\"\"\"\n\nfrom __future__ import annotations\n\n\nclass _Node:\n    \"\"\"A node in the doubly linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int, value: int) -> None:\n        self.key = key\n        self.value = value\n        self.prev: _Node | None = None\n        self.next: _Node | None = None\n\n\nclass LRUCache:\n    \"\"\"\n    An LRU (Least Recently Used) cache with O(1) get and put operations.\n    \n    Uses a hash map for O(1) lookup and a doubly linked list to maintain\n    the order of usage (most recently used at the head, least recently used\n    at the tail).\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        self._capacity = capacity\n        self._cache: dict[int, _Node] = {}\n        # Dummy head"
+      },
+      "multirepo_260k_tokens": 260000,
+      "multirepo_260k_hits": "8/8",
+      "multirepo_260k_probes": [
+        {
+          "id": "P1_HTTPX_BENCH_BUILD_TAG",
+          "expected": "t4-alpha-7109",
+          "file": "httpx/_auth.py",
+          "token_pos": 4005,
+          "depth_pct": 1.54,
+          "prompt": "In the file `httpx/_auth.py` above, what exact value is assigned to `HTTPX_BENCH_BUILD_TAG`? Reply concisely with only the exact value.",
+          "hit": true,
+          "prompt_tokens": 260049,
+          "cached_tokens": 0,
+          "new_tokens": 10,
+          "ttft_ms": 988646.0,
+          "prefill_sec": 988.236,
+          "prefill_tok_s": 263.1,
+          "gen_sec": 1.602,
+          "decode_tok_s": 6.24,
+          "text": "'t4-alpha-7109'"
+        },
+        {
+          "id": "P2_HTTPX_POOL_SHARD_LIMIT",
+          "expected": "4187",
+          "file": "httpx/_models.py",
+          "token_pos": 35447,
+          "depth_pct": 13.63,
+          "prompt": "In the file `httpx/_models.py` above, what exact value is assigned to `HTTPX_POOL_SHARD_LIMIT`? Reply concisely with only the exact value.",
+          "hit": true,
+          "prompt_tokens": 260049,
+          "cached_tokens": 259840,
+          "new_tokens": 7,
+          "ttft_ms": 2329.7,
+          "prefill_sec": 1.891,
+          "prefill_tok_s": 110.5,
+          "gen_sec": 0.803,
+          "decode_tok_s": 8.72,
+          "text": "'4187'"
+        },
+        {
+          "id": "P3_FLASK_SESSION_ROTATION_KEY",
+          "expected": "velvet-orbit-3921",
+          "file": "flask/app.py",
+          "token_pos": 71375,
+          "depth_pct": 27.45,
+          "prompt": "In the file `flask/app.py` above, what exact value is assigned to `FLASK_SESSION_ROTATION_KEY`? Reply concisely with only the exact value.",
+          "hit": true,
+          "prompt_tokens": 260048,
+          "cached_tokens": 259840,
+          "new_tokens": 12,
+          "ttft_ms": 2769.9,
+          "prefill_sec": 2.334,
+          "prefill_tok_s": 89.1,
+          "gen_sec": 1.207,
+          "decode_tok_s": 9.94,
+          "text": "'velvet-orbit-3921'"
+        },
+        {
+          "id": "P4_FLASK_MAX_BLUEPRINT_DEPTH",
+          "expected": "6814",
+          "file": "flask/helpers.py",
+          "token_pos": 106356,
+          "depth_pct": 40.91,
+          "prompt": "In the file `flask/helpers.py` above, what exact value is assigned to `FLASK_MAX_BLUEPRINT_DEPTH`? Reply concisely with only the exact value.",
+          "hit": true,
+          "prompt_tokens": 260048,
+          "cached_tokens": 259840,
+          "new_tokens": 7,
+          "ttft_ms": 2376.3,
+          "prefill_sec": 1.929,
+          "prefill_tok_s": 107.8,
+          "gen_sec": 0.818,
+          "decode_tok_s": 8.56,
+          "text": "'6814'"
+        },
+        {
+          "id": "P5_HKV_BOX_GUARD_SIGNATURE",
+          "expected": "cobalt-ridge-5542",
+          "file": "flask/templating.py",
+          "token_pos": 144871,
+          "depth_pct": 55.72,
+          "prompt": "In the file `flask/templating.py` above, what exact value is assigned to `HKV_BOX_GUARD_SIGNATURE`? Reply concisely with only the exact value.",
+          "hit": true,
+          "prompt_tokens": 260050,
+          "cached_tokens": 259840,
+          "new_tokens": 12,
+          "ttft_ms": 2419.4,
+          "prefill_sec": 1.97,
+          "prefill_tok_s": 106.6,
+          "gen_sec": 1.229,
+          "decode_tok_s": 9.76,
+          "text": "'cobalt-ridge-5542'"
+        },
+        {
+          "id": "P6_HKV_NVME_STRIPE_SECTOR",
+          "expected": "8293",
+          "file": "hkv/horizonkv/flash_decode_cuda.py",
+          "token_pos": 183751,
+          "depth_pct": 70.67,
+          "prompt": "In the file `hkv/horizonkv/flash_decode_cuda.py` above, what exact value is assigned to `HKV_NVME_STRIPE_SECTOR`? Reply concisely with only the exact value.",
+          "hit": true,
+          "prompt_tokens": 260058,
+          "cached_tokens": 259840,
+          "new_tokens": 7,
+          "ttft_ms": 2414.6,
+          "prefill_sec": 1.966,
+          "prefill_tok_s": 110.9,
+          "gen_sec": 0.82,
+          "decode_tok_s": 8.53,
+          "text": "'8293'"
+        },
+        {
+          "id": "P7_HKV_LATENT_CALIBRATION_ID",
+          "expected": "amber-pulse-9047",
+          "file": "hkv/horizonkv/mla.py",
+          "token_pos": 203091,
+          "depth_pct": 78.11,
+          "prompt": "In the file `hkv/horizonkv/mla.py` above, what exact value is assigned to `HKV_LATENT_CALIBRATION_ID`? Reply concisely with only the exact value.",
+          "hit": true,
+          "prompt_tokens": 260055,
+          "cached_tokens": 259840,
+          "new_tokens": 11,
+          "ttft_ms": 2404.2,
+          "prefill_sec": 1.953,
+          "prefill_tok_s": 110.1,
+          "gen_sec": 1.25,
+          "decode_tok_s": 8.8,
+          "text": "'amber-pulse-9047'"
+        },
+        {
+          "id": "P8_HKV_FINAL_AUDIT_TOKEN",
+          "expected": "quartz-delta-6318",
+          "file": "hkv/horizonkv/qbox.py",
+          "token_pos": 246534,
+          "depth_pct": 94.82,
+          "prompt": "In the file `hkv/horizonkv/qbox.py` above, what exact value is assigned to `HKV_FINAL_AUDIT_TOKEN`? Reply concisely with only the exact value.",
+          "hit": true,
+          "prompt_tokens": 260053,
+          "cached_tokens": 259840,
+          "new_tokens": 12,
+          "ttft_ms": 2460.4,
+          "prefill_sec": 2.006,
+          "prefill_tok_s": 106.2,
+          "gen_sec": 1.257,
+          "decode_tok_s": 9.54,
+          "text": "'quartz-delta-6318'"
+        }
+      ],
+      "multirepo_260k_sustained_256t": {
+        "prompt_tokens": 260045,
+        "cached_tokens": 259840,
+        "new_tokens": 256,
+        "ttft_ms": 2413.2,
+        "prefill_sec": 1.954,
+        "prefill_tok_s": 104.9,
+        "gen_sec": 26.797,
+        "decode_tok_s": 9.55,
+        "text": "Based on the provided source code, here is a summary of the high-level architecture for the three repositories:\n\n### 1. httpx\n**Architecture:** A modern, asynchronous-capable HTTP client library built on top of `httpcore`. It follows a layered design separating the user-facing API from the transport layer.\n\n*   **Core Client (`httpx/_client.py`):**\n    *   **`Client`** and **`AsyncClient`**: The primary entry points. They manage connection pooling, redirects, cookies, and authentication. They inherit from **`BaseClient`**, which handles request building, header merging, and URL resolution.\n    *   **`USE_CLIENT_DEFAULT`**: A sentinel object used to distinguish between \"unset\" parameters (use client default) and explicit `None` values.\n*   **Transport Layer (`httpx/_transports/`):**\n    *   **`BaseTransport`** / **`AsyncBaseTransport`**: Abstract base classes defining the interface for sending requests (`handle_request` / `handle_async_request`).\n    *   **`HTTPTransport`** / **`AsyncHTTPTransport`**: Concrete implementations that wrap `httpcore` connection pools, handling SSL contexts, proxies, and HTTP/"
+      },
+      "nvidia_smi_mib_peak_end": [
+        10875,
+        10033
+      ]
+    }
+  }
+}

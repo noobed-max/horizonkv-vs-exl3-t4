@@ -1,0 +1,838 @@
+{
+  "model": "unsloth/Qwen3.8-27B-unsloth-bnb-4bit",
+  "architecture": "Qwen3.8-27B (64L = 48 Gated DeltaNet + 16 Full-Attn 24Q/4KV hd=256, 262K native, NF4 fp16 compute)",
+  "hardware": "2x NVIDIA Tesla T4 (15 GiB each, sm_75, fp16)",
+  "repo": "encode/httpx (complete httpx/ 23 .py files)",
+  "doc_tokens": 70778,
+  "overrides": {
+    "version": "0.29.0-kagglet4",
+    "config": "DEFAULT_MAX_REDIRECTS=37, max_keepalive_connections=43",
+    "multipart": "CHUNK_SIZE=96*1024",
+    "urlparse": "MAX_URL_LENGTH=98304"
+  },
+  "max_new_tokens": 64,
+  "modes": {
+    "control_no_context": {
+      "hits": 0,
+      "total": 10,
+      "accuracy_pct": 0.0,
+      "override_hits": "0/4",
+      "code_logic_hits": "0/6",
+      "answers": [
+        {
+          "id": "Q1_override_version",
+          "kind": "override",
+          "hit": false,
+          "pred": "0.1.0"
+        },
+        {
+          "id": "Q2_code_digest_auth",
+          "kind": "code_logic",
+          "hit": false,
+          "pred": "Based on the standard implementation of `DigestAuth` in Python's `http.client` module (specifically within `http/client.py`, often referenced in contexts involving `_auth.py` or similar internal modules depending on the specific library or version, but the logic is standard for RFC 2617/761"
+        },
+        {
+          "id": "Q3_code_redirect_method",
+          "kind": "code_logic",
+          "hit": false,
+          "pred": "Based on the standard implementation of `_redirect_method` in Python's `http.client` module (specifically within `_client.py`), the logic for changing a request method to `GET` during a redirect is governed by three specific status code conditions.\n\nHere are the exact three conditions, including the required/excluded HTTP"
+        },
+        {
+          "id": "Q4_override_config",
+          "kind": "override",
+          "hit": false,
+          "pred": "I don't see any codebase or `_config.py` file provided in your message. Please share the contents of `_config.py` (or the relevant codebase) so I can identify the exact integer values for `DEFAULT_MAX_REDIRECTS` and `DEFAULT_LIMITS`'s `max_keepalive_connections`."
+        },
+        {
+          "id": "Q5_code_decoders",
+          "kind": "code_logic",
+          "hit": false,
+          "pred": "Based on the standard implementation of the `decoders` module in the **`httpx`** library (which is the most common context for a file named `_decoders.py` containing `SUPPORTED_DECODERS` and `ZStandardDecoder`), here are the answers:\n\n### 1. The Five"
+        },
+        {
+          "id": "Q6_code_models_charset_raise",
+          "kind": "code_logic",
+          "hit": false,
+          "pred": "Based on the source code of the `requests` library (specifically `requests/models.py`), here are the answers to your questions:\n\n### 1. Standard library module replacing `cgi.parse_header()`\n\nIn `requests/models.py`, the function `_parse_content_type_charset` (or the logic within `Response"
+        },
+        {
+          "id": "Q7_override_multipart",
+          "kind": "override",
+          "hit": false,
+          "pred": "Based on the standard implementation of `django.core.files.uploadhandler` (which contains the `_multipart.py` logic in Django's codebase), the `CHUNK_SIZE` defined on the `FileField` class (specifically within the `FileUploadHandler` or related multipart parsing classes in that module) is:"
+        },
+        {
+          "id": "Q8_code_httpcore_map",
+          "kind": "code_logic",
+          "hit": false,
+          "pred": "Based on the source code of the `httpx` library (specifically in `httpx/_transports/default.py`), here is the explanation of how `map_httpcore_exceptions()` works and the specific exception classes involved.\n\n### 1. How `map_httpcore_exceptions()` Populates `HTTPCORE_EX"
+        },
+        {
+          "id": "Q9_override_urlparse",
+          "kind": "override",
+          "hit": false,
+          "pred": "Based on the standard Python implementation of `_urlparse.py` (which is consistent across Python 3.x versions where this module exists), the exact integer assigned to `MAX_URL_LENGTH` is:\n\n**2083**\n\n### Explanation:\n- In `_urlparse.py`, the constant `MAX_URL_LENGTH"
+        },
+        {
+          "id": "Q10_code_utils_proxies",
+          "kind": "code_logic",
+          "hit": false,
+          "pred": "Based on the standard implementation of `get_environment_proxies()` found in Python's `urllib.request` module (which is often mirrored or referenced in utility files like `_utils.py` in various projects), here is the explanation:\n\n### Why the comment says it filters proxy entries from `urllib.request.getproxies"
+        }
+      ]
+    },
+    "stock_full_kv": {
+      "oom": true,
+      "oom_at_token": 56320,
+      "theoretical_full_attn_kv_mib": 4423.62,
+      "peak_vram": {
+        "per_gpu_mib": [
+          13481.6,
+          13483.1
+        ],
+        "total_mib": 26964.7
+      },
+      "hits": 0,
+      "total": 10,
+      "accuracy_pct": 0.0,
+      "override_hits": "OOM",
+      "code_logic_hits": "OOM",
+      "error": "CUDA out of memory. Tried to allocate 660.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 66.81 MiB is free. Including non-PyTorch memory, this process has 14.49 GiB memory in use. Of the allocated memory 12.46 GiB is allocated by PyTorch, and 1.81 GiB is reserved by PyTorch but unallocated"
+    },
+    "hkv_layerwise_r1": {
+      "mode": "hkv_layerwise_r1",
+      "hits": 4,
+      "total": 10,
+      "accuracy_pct": 40.0,
+      "override_hits": "4/4",
+      "code_logic_hits": "0/6",
+      "avg_ttft_ms": 4117.1,
+      "avg_decode_tok_s": 0.8,
+      "total_gen_tokens": 556,
+      "hkv_stats": {
+        "offset": 70778,
+        "full_attn_gpu_kv_mib": 33.0,
+        "linear_ssm_gpu_mib": 147.75,
+        "total_gpu_state_mib": 180.75,
+        "l4_host_mib": 0.3156,
+        "l4_nvme_mib": 2367.56,
+        "l4_queries": 9056,
+        "l4_cache_hits": 0,
+        "blocks_scanned": 159218304,
+        "blocks_read": 6713137,
+        "prune_ratio_pct": 95.78,
+        "pcie_mib": 33354.829,
+        "box_scan_ms": 168780.18,
+        "nvme_read_ms": 247117.51,
+        "exact_score_ms": 84614.29
+      },
+      "process_rss_mib": 2749.2,
+      "peak_vram": {
+        "per_gpu_mib": [
+          14088.5,
+          14094.9
+        ],
+        "total_mib": 28183.4
+      },
+      "answers": [
+        {
+          "id": "Q1_override_version",
+          "kind": "override",
+          "depth_pct": 0.9,
+          "hit": true,
+          "pred": "\"0.29.0-kagglet4\"",
+          "ttft_ms": 3834.4,
+          "gen_tokens": 13,
+          "dec_tokens_timed": 12,
+          "dec_sec": 14.329,
+          "dec_tok_s": 0.84
+        },
+        {
+          "id": "Q2_code_digest_auth",
+          "kind": "code_logic",
+          "depth_pct": 8.5,
+          "hit": false,
+          "pred": "Based on the source code in `_auth.py`:\n\n**1. Behavior of `DigestAuth._resolve_qop` with `qop=b\"auth-int\"`**\n\nWhen the server returns `qop=b\"auth-int\"` (and no `auth`), the method executes the following logic:\n\n1.",
+          "ttft_ms": 4928.3,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 79.203,
+          "dec_tok_s": 0.8
+        },
+        {
+          "id": "Q3_code_redirect_method",
+          "kind": "code_logic",
+          "depth_pct": 18.0,
+          "hit": false,
+          "pred": "Based on the `httpx/_client.py` file, specifically the `_redirect_method` method (lines 436\u2013453), here are the exact three status-code conditions under which the request method is changed to `GET`:\n\n1.  **Status Code `codes.SEE_OTHER` (3",
+          "ttft_ms": 4239.9,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 79.093,
+          "dec_tok_s": 0.8
+        },
+        {
+          "id": "Q4_override_config",
+          "kind": "override",
+          "depth_pct": 33.6,
+          "hit": true,
+          "pred": "Based on the file `_config.py`:\n\n*   `DEFAULT_MAX_REDIRECTS` is set to **37**.\n*   `DEFAULT_LIMITS` is set to `Limits(max_connections=100, max_keepalive_connections=43)`, so `max_keepalive_connections` is **43",
+          "ttft_ms": 3949.7,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 79.768,
+          "dec_tok_s": 0.79
+        },
+        {
+          "id": "Q5_code_decoders",
+          "kind": "code_logic",
+          "depth_pct": 39.5,
+          "hit": false,
+          "pred": "Based on the source code in `_decoders.py`:\n\n**1. The five keys in `SUPPORTED_DECODERS`:**\nThe dictionary is defined at the bottom of the file (lines 316-321) with the following keys:\n*   `\"identity\"`\n*   `\"",
+          "ttft_ms": 4182.7,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 79.717,
+          "dec_tok_s": 0.79
+        },
+        {
+          "id": "Q6_code_models_charset_raise",
+          "kind": "code_logic",
+          "depth_pct": 56.0,
+          "hit": false,
+          "pred": "Based on the source code in `_models.py`:\n\n1.  The standard library module that replaced `cgi.parse_header()` inside `_parse_content_type_charset` is **`email.message`**.\n    *   *Evidence:* The function `_parse_content_type_charset` contains the comment `# We used to use '",
+          "ttft_ms": 4566.9,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 80.054,
+          "dec_tok_s": 0.79
+        },
+        {
+          "id": "Q7_override_multipart",
+          "kind": "override",
+          "depth_pct": 65.5,
+          "hit": true,
+          "pred": "Based on the source code in `_multipart.py`, the `CHUNK_SIZE` defined on class `FileField` is:\n\n```python\nCHUNK_SIZE = 96 * 1024\n```",
+          "ttft_ms": 3959.0,
+          "gen_tokens": 45,
+          "dec_tokens_timed": 44,
+          "dec_sec": 56.593,
+          "dec_tok_s": 0.78
+        },
+        {
+          "id": "Q8_code_httpcore_map",
+          "kind": "code_logic",
+          "depth_pct": 74.5,
+          "hit": false,
+          "pred": "Based on the source code in `_transports/default.py`:\n\n**How `map_httpcore_exceptions()` populates `HTTPCORE_EXC_MAP`:**\nThe function `map_httpcore_exceptions()` is a context manager that checks if the global dictionary `HTTPCORE_EXC_MAP` is empty (`if len(HTTPCORE",
+          "ttft_ms": 3985.7,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 78.522,
+          "dec_tok_s": 0.8
+        },
+        {
+          "id": "Q9_override_urlparse",
+          "kind": "override",
+          "depth_pct": 81.0,
+          "hit": true,
+          "pred": "Based on the file `_urlparse.py` in the provided source code, the exact integer assigned to `MAX_URL_LENGTH` is:\n\n**98304**\n\nThis is defined on the line:\n```python\nMAX_URL_LENGTH = 98304\n```",
+          "ttft_ms": 3481.0,
+          "gen_tokens": 60,
+          "dec_tokens_timed": 59,
+          "dec_sec": 72.848,
+          "dec_tok_s": 0.81
+        },
+        {
+          "id": "Q10_code_utils_proxies",
+          "kind": "code_logic",
+          "depth_pct": 98.0,
+          "hit": false,
+          "pred": "Based on the source code in `_utils.py`, specifically within the `get_environment_proxies()` function:\n\n1.  **Reason for filtering:** The code comment states that `urllib.request.getproxies()` falls back on the System Registry and Config for proxies on Windows and macOS. The library explicitly does not want",
+          "ttft_ms": 4043.3,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 77.457,
+          "dec_tok_s": 0.81
+        }
+      ],
+      "prefill_sec": 489.25,
+      "prefill_tok_s": 144.7,
+      "kv_compression_vs_stock": 134.0
+    },
+    "hkv_layerwise_r32": {
+      "mode": "hkv_layerwise_r32",
+      "hits": 4,
+      "total": 10,
+      "accuracy_pct": 40.0,
+      "override_hits": "4/4",
+      "code_logic_hits": "0/6",
+      "avg_ttft_ms": 3918.6,
+      "avg_decode_tok_s": 4.18,
+      "total_gen_tokens": 556,
+      "hkv_stats": {
+        "offset": 70778,
+        "full_attn_gpu_kv_mib": 33.0,
+        "linear_ssm_gpu_mib": 147.75,
+        "total_gpu_state_mib": 180.75,
+        "l4_host_mib": 0.3156,
+        "l4_nvme_mib": 2367.56,
+        "l4_queries": 304,
+        "l4_cache_hits": 8752,
+        "blocks_scanned": 5341568,
+        "blocks_read": 792629,
+        "prune_ratio_pct": 85.16,
+        "pcie_mib": 3534.778,
+        "box_scan_ms": 9700.26,
+        "nvme_read_ms": 19669.85,
+        "exact_score_ms": 11212.4
+      },
+      "process_rss_mib": 2768.8,
+      "peak_vram": {
+        "per_gpu_mib": [
+          14088.5,
+          14094.9
+        ],
+        "total_mib": 28183.4
+      },
+      "answers": [
+        {
+          "id": "Q1_override_version",
+          "kind": "override",
+          "depth_pct": 0.9,
+          "hit": true,
+          "pred": "\"0.29.0-kagglet4\"",
+          "ttft_ms": 3454.5,
+          "gen_tokens": 13,
+          "dec_tokens_timed": 12,
+          "dec_sec": 2.693,
+          "dec_tok_s": 4.46
+        },
+        {
+          "id": "Q2_code_digest_auth",
+          "kind": "code_logic",
+          "depth_pct": 8.5,
+          "hit": false,
+          "pred": "Based on the source code in `_auth.py`:\n\n**1. Behavior of `DigestAuth._resolve_qop` with `qop=b\"auth-int\"`**\n\nWhen the server returns `qop=b\"auth-int\"` (and no `auth`), the method executes the following logic:\n\n1.",
+          "ttft_ms": 4426.2,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.731,
+          "dec_tok_s": 4.28
+        },
+        {
+          "id": "Q3_code_redirect_method",
+          "kind": "code_logic",
+          "depth_pct": 18.0,
+          "hit": false,
+          "pred": "Based on the `BaseClient._redirect_method` method in `_client.py`, here are the exact three status-code conditions under which the request method is changed to `GET`:\n\n1.  **`codes.SEE_OTHER` (303)**\n    *   **Condition:** The response status code is `",
+          "ttft_ms": 4069.9,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.987,
+          "dec_tok_s": 4.2
+        },
+        {
+          "id": "Q4_override_config",
+          "kind": "override",
+          "depth_pct": 33.6,
+          "hit": true,
+          "pred": "Based on the file `_config.py`:\n\n*   `DEFAULT_MAX_REDIRECTS` is set to **37**.\n*   `DEFAULT_LIMITS` is set to `Limits(max_connections=100, max_keepalive_connections=43)`, so `max_keepalive_connections` is **43",
+          "ttft_ms": 3791.9,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 15.081,
+          "dec_tok_s": 4.18
+        },
+        {
+          "id": "Q5_code_decoders",
+          "kind": "code_logic",
+          "depth_pct": 39.5,
+          "hit": false,
+          "pred": "Based on the source code in `_decoders.py`:\n\n**1. The five keys in `SUPPORTED_DECODERS`:**\nThe dictionary is defined at the bottom of the file as:\n```python\nSUPPORTED_DECODERS = {\n    \"identity\": ...,\n    \"gzip\": ...,",
+          "ttft_ms": 4006.4,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 15.106,
+          "dec_tok_s": 4.17
+        },
+        {
+          "id": "Q6_code_models_charset_raise",
+          "kind": "code_logic",
+          "depth_pct": 56.0,
+          "hit": false,
+          "pred": "Based on the source code in `_models.py`:\n\n1.  The standard library module that replaced `cgi.parse_header()` inside `_parse_content_type_charset` is **`email.message`**.\n    *   *Evidence:* The function imports `email.message` at the top of the file (`import email.message`)",
+          "ttft_ms": 4351.2,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 15.214,
+          "dec_tok_s": 4.14
+        },
+        {
+          "id": "Q7_override_multipart",
+          "kind": "override",
+          "depth_pct": 65.5,
+          "hit": true,
+          "pred": "Based on the source code in `_multipart.py`, the `CHUNK_SIZE` defined on class `FileField` is:\n\n```python\nCHUNK_SIZE = 96 * 1024\n```",
+          "ttft_ms": 3834.9,
+          "gen_tokens": 45,
+          "dec_tokens_timed": 44,
+          "dec_sec": 10.883,
+          "dec_tok_s": 4.04
+        },
+        {
+          "id": "Q8_code_httpcore_map",
+          "kind": "code_logic",
+          "depth_pct": 74.5,
+          "hit": false,
+          "pred": "Based on the source code in `_transports/default.py`:\n\n**How `map_httpcore_exceptions()` populates `HTTPCORE_EXC_MAP`:**\nThe function `map_httpcore_exceptions()` is a context manager that checks the global dictionary `HTTPCORE_EXC_MAP`. If the dictionary is empty (`len(HTTP",
+          "ttft_ms": 3886.8,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 15.097,
+          "dec_tok_s": 4.17
+        },
+        {
+          "id": "Q9_override_urlparse",
+          "kind": "override",
+          "depth_pct": 81.0,
+          "hit": true,
+          "pred": "Based on the file `_urlparse.py` in the provided source code, the exact integer assigned to `MAX_URL_LENGTH` is:\n\n**98304**\n\nThis is defined on the line:\n```python\nMAX_URL_LENGTH = 98304\n```",
+          "ttft_ms": 3417.5,
+          "gen_tokens": 60,
+          "dec_tokens_timed": 59,
+          "dec_sec": 14.076,
+          "dec_tok_s": 4.19
+        },
+        {
+          "id": "Q10_code_utils_proxies",
+          "kind": "code_logic",
+          "depth_pct": 98.0,
+          "hit": false,
+          "pred": "Based on the source code in `_utils.py`, specifically within the `get_environment_proxies()` function:\n\n1.  **Reason for filtering:** The code filters proxy entries because `urllib.request.getproxies()` falls back on the System Registry and Config for proxies on Windows and macOS. The comment states that the",
+          "ttft_ms": 3947.1,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 15.208,
+          "dec_tok_s": 4.14
+        }
+      ],
+      "prefill_sec": 489.25,
+      "prefill_tok_s": 144.7,
+      "kv_compression_vs_stock": 134.0
+    },
+    "hkv_cold_nvme_resume": {
+      "mode": "hkv_cold_resume",
+      "hits": 4,
+      "total": 4,
+      "accuracy_pct": 100.0,
+      "override_hits": "4/4",
+      "code_logic_hits": "0/0",
+      "avg_ttft_ms": 7272.6,
+      "avg_decode_tok_s": 4.13,
+      "total_gen_tokens": 178,
+      "hkv_stats": {
+        "offset": 70778,
+        "full_attn_gpu_kv_mib": 33.0,
+        "linear_ssm_gpu_mib": 147.75,
+        "total_gpu_state_mib": 180.75,
+        "l4_host_mib": 0.3156,
+        "l4_nvme_mib": 2367.56,
+        "l4_queries": 112,
+        "l4_cache_hits": 2800,
+        "blocks_scanned": 1967680,
+        "blocks_read": 275517,
+        "prune_ratio_pct": 86.0,
+        "pcie_mib": 1241.36,
+        "box_scan_ms": 3766.13,
+        "nvme_read_ms": 21655.37,
+        "exact_score_ms": 3952.5
+      },
+      "process_rss_mib": 2716.9,
+      "peak_vram": {
+        "per_gpu_mib": [
+          14088.5,
+          14094.9
+        ],
+        "total_mib": 28183.4
+      },
+      "answers": [
+        {
+          "id": "Q1_override_version",
+          "kind": "override",
+          "depth_pct": 0.9,
+          "hit": true,
+          "pred": "\"0.29.0-kagglet4\"",
+          "ttft_ms": 11483.9,
+          "gen_tokens": 13,
+          "dec_tokens_timed": 12,
+          "dec_sec": 2.753,
+          "dec_tok_s": 4.36
+        },
+        {
+          "id": "Q4_override_config",
+          "kind": "override",
+          "depth_pct": 33.6,
+          "hit": true,
+          "pred": "Based on the file `_config.py`:\n\n*   `DEFAULT_MAX_REDIRECTS` is set to **37**.\n*   `DEFAULT_LIMITS` is set to `Limits(max_connections=100, max_keepalive_connections=43)`, so `max_keepalive_connections` is **43",
+          "ttft_ms": 7400.0,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 15.226,
+          "dec_tok_s": 4.14
+        },
+        {
+          "id": "Q7_override_multipart",
+          "kind": "override",
+          "depth_pct": 65.5,
+          "hit": true,
+          "pred": "Based on the source code in `_multipart.py`, the `CHUNK_SIZE` defined on class `FileField` is:\n\n```python\nCHUNK_SIZE = 96 * 1024\n```",
+          "ttft_ms": 6113.8,
+          "gen_tokens": 45,
+          "dec_tokens_timed": 44,
+          "dec_sec": 11.016,
+          "dec_tok_s": 3.99
+        },
+        {
+          "id": "Q9_override_urlparse",
+          "kind": "override",
+          "depth_pct": 81.0,
+          "hit": true,
+          "pred": "Based on the file `_urlparse.py` in the provided source code, the exact integer assigned to `MAX_URL_LENGTH` is:\n\n**98304**\n\nThis is defined on the line:\n```python\nMAX_URL_LENGTH = 98304\n```",
+          "ttft_ms": 4092.5,
+          "gen_tokens": 60,
+          "dec_tokens_timed": 59,
+          "dec_sec": 14.11,
+          "dec_tok_s": 4.18
+        }
+      ],
+      "save_session_ms": 9564.0,
+      "cold_open_ms": 269.2,
+      "l4_host_mib_after_open": 0.3156,
+      "full_attn_gpu_kv_mib_after_open": 33.0,
+      "cold_first_query_ttft_ms": 11483.9,
+      "cold_total_ttft_ms": 11753.1
+    },
+    "hkv_streaming_r32": {
+      "mode": "hkv_streaming_r32",
+      "hits": 3,
+      "total": 10,
+      "accuracy_pct": 30.0,
+      "override_hits": "3/4",
+      "code_logic_hits": "0/6",
+      "avg_ttft_ms": 4628.7,
+      "avg_decode_tok_s": 4.31,
+      "total_gen_tokens": 579,
+      "hkv_stats": {
+        "offset": 70778,
+        "full_attn_gpu_kv_mib": 33.0,
+        "linear_ssm_gpu_mib": 147.75,
+        "total_gpu_state_mib": 180.75,
+        "l4_host_mib": 0.3156,
+        "l4_nvme_mib": 2367.56,
+        "l4_queries": 304,
+        "l4_cache_hits": 9120,
+        "blocks_scanned": 5341568,
+        "blocks_read": 836390,
+        "prune_ratio_pct": 84.34,
+        "pcie_mib": 3700.0,
+        "box_scan_ms": 9812.27,
+        "nvme_read_ms": 26879.91,
+        "exact_score_ms": 11383.56
+      },
+      "process_rss_mib": 2737.6,
+      "peak_vram": {
+        "per_gpu_mib": [
+          10857.6,
+          10814.9
+        ],
+        "total_mib": 21672.5
+      },
+      "answers": [
+        {
+          "id": "Q1_override_version",
+          "kind": "override",
+          "depth_pct": 0.9,
+          "hit": true,
+          "pred": "\"0.29.0-kagglet4\"",
+          "ttft_ms": 5159.8,
+          "gen_tokens": 13,
+          "dec_tokens_timed": 12,
+          "dec_sec": 2.656,
+          "dec_tok_s": 4.52
+        },
+        {
+          "id": "Q2_code_digest_auth",
+          "kind": "code_logic",
+          "depth_pct": 8.5,
+          "hit": false,
+          "pred": "Based on the source code provided in `_auth.py`:\n\n### 1. Behavior of `DigestAuth._resolve_qop` with `qop=b\"auth-int\"`\n\nWhen the server returns `qop=b\"auth-int\"` (and no `auth`), the method `_resolve_qop` performs the",
+          "ttft_ms": 6606.3,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.728,
+          "dec_tok_s": 4.28
+        },
+        {
+          "id": "Q3_code_redirect_method",
+          "kind": "code_logic",
+          "depth_pct": 18.0,
+          "hit": false,
+          "pred": "Based on the `_redirect_method` method in `_client.py`, here are the exact three status-code conditions under which the request method is changed to `GET`:\n\n1.  **Status Code 303 (See Other):**\n    *   **Condition:** The response status code is `303`.",
+          "ttft_ms": 5281.1,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.681,
+          "dec_tok_s": 4.29
+        },
+        {
+          "id": "Q4_override_config",
+          "kind": "override",
+          "depth_pct": 33.6,
+          "hit": false,
+          "pred": "Based on the file `_config.py` provided in the source code:\n\n1.  **`DEFAULT_MAX_REDIRECTS`**: The value is explicitly defined as `37`.\n    ```python\n    DEFAULT_MAX_REDIRECTS = 37\n    ```\n\n2.  **`DEFAULT_LIMITS`'",
+          "ttft_ms": 4498.0,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.53,
+          "dec_tok_s": 4.34
+        },
+        {
+          "id": "Q5_code_decoders",
+          "kind": "code_logic",
+          "depth_pct": 39.5,
+          "hit": false,
+          "pred": "Based on the provided source code for `_decoders.py`:\n\n**1. The five keys in `SUPPORTED_DECODERS`:**\nThe dictionary `SUPPORTED_DECODERS` is defined with the following keys:\n*   `\"identity\"`\n*   `\"gzip\"`\n*   `\"deflate\"`",
+          "ttft_ms": 4380.8,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.634,
+          "dec_tok_s": 4.31
+        },
+        {
+          "id": "Q6_code_models_charset_raise",
+          "kind": "code_logic",
+          "depth_pct": 56.0,
+          "hit": false,
+          "pred": "Based on the provided source code for `_models.py`:\n\n1.  The standard library module that replaced `cgi.parse_header()` inside `_parse_content_type_charset` is **`email`** (specifically using `email.message.Message` or similar parsing capabilities, though the code snippet shows `import email` is not",
+          "ttft_ms": 4725.8,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.98,
+          "dec_tok_s": 4.21
+        },
+        {
+          "id": "Q7_override_multipart",
+          "kind": "override",
+          "depth_pct": 65.5,
+          "hit": true,
+          "pred": "Based on the file `_multipart.py` in the provided source code, the `CHUNK_SIZE` defined on class `FileField` is:\n\n```python\nCHUNK_SIZE = 96 * 1024\n```\n\nThis corresponds to a byte value of **98,304**.",
+          "ttft_ms": 3956.2,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.443,
+          "dec_tok_s": 4.36
+        },
+        {
+          "id": "Q8_code_httpcore_map",
+          "kind": "code_logic",
+          "depth_pct": 74.5,
+          "hit": false,
+          "pred": "Based on the source code in `_transports/default.py`, here is the answer:\n\n**How `map_httpcore_exceptions()` populates `HTTPCORE_EXC_MAP`:**\n\nThe `map_httpcore_exceptions()` function uses a global variable `HTTPCORE_EXC_MAP` (initialized as an empty dictionary `{}`).",
+          "ttft_ms": 4070.4,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.765,
+          "dec_tok_s": 4.27
+        },
+        {
+          "id": "Q9_override_urlparse",
+          "kind": "override",
+          "depth_pct": 81.0,
+          "hit": true,
+          "pred": "Based on the file `_urlparse.py` provided in the source code, the exact integer assigned to `MAX_URL_LENGTH` is:\n\n**98304**\n\nThis is found in the following line within `_urlparse.py`:\n```python\nMAX_URL_LENGTH = 98304",
+          "ttft_ms": 3415.6,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.522,
+          "dec_tok_s": 4.34
+        },
+        {
+          "id": "Q10_code_utils_proxies",
+          "kind": "code_logic",
+          "depth_pct": 98.0,
+          "hit": false,
+          "pred": "Based on the source code provided in `_utils.py` (specifically within the `get_environment_proxies` function, which appears to be part of the file content shown under the header `# ===== FILE: _utils.py =====` although the explicit filename header is missing for that specific block, it is clearly the file",
+          "ttft_ms": 4192.6,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 14.518,
+          "dec_tok_s": 4.34
+        }
+      ],
+      "prefill_sec": 330.38,
+      "prefill_tok_s": 214.2
+    },
+    "hkv_o1_gpu_only": {
+      "mode": "hkv_o1_gpu_only",
+      "hits": 0,
+      "total": 10,
+      "accuracy_pct": 0.0,
+      "override_hits": "0/4",
+      "code_logic_hits": "0/6",
+      "avg_ttft_ms": 558.7,
+      "avg_decode_tok_s": 5.04,
+      "total_gen_tokens": 574,
+      "hkv_stats": {
+        "offset": 70778,
+        "full_attn_gpu_kv_mib": 33.0,
+        "linear_ssm_gpu_mib": 147.75,
+        "total_gpu_state_mib": 180.75,
+        "l4_host_mib": 0.0,
+        "l4_nvme_mib": 0.0,
+        "l4_queries": 0,
+        "l4_cache_hits": 0,
+        "blocks_scanned": 0,
+        "blocks_read": 0,
+        "prune_ratio_pct": 0.0,
+        "pcie_mib": 0.0,
+        "box_scan_ms": 0.0,
+        "nvme_read_ms": 0.0,
+        "exact_score_ms": 0.0
+      },
+      "process_rss_mib": 2737.6,
+      "peak_vram": {
+        "per_gpu_mib": [
+          10604.8,
+          10599.2
+        ],
+        "total_mib": 21204.0
+      },
+      "answers": [
+        {
+          "id": "Q1_override_version",
+          "kind": "override",
+          "depth_pct": 0.9,
+          "hit": false,
+          "pred": "\"0.28.1\"",
+          "ttft_ms": 516.4,
+          "gen_tokens": 9,
+          "dec_tokens_timed": 8,
+          "dec_sec": 1.592,
+          "dec_tok_s": 5.03
+        },
+        {
+          "id": "Q2_code_digest_auth",
+          "kind": "code_logic",
+          "depth_pct": 8.5,
+          "hit": false,
+          "pred": "Based on the provided source code, here is the analysis:\n\n### 1. Behavior of `DigestAuth._resolve_qop` with `qop=b\"auth-int\"`\n\n**Note:** The provided source code snippet **does not contain** the class `DigestAuth` or the method `_resolve_qop`.",
+          "ttft_ms": 894.5,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 12.65,
+          "dec_tok_s": 4.98
+        },
+        {
+          "id": "Q3_code_redirect_method",
+          "kind": "code_logic",
+          "depth_pct": 18.0,
+          "hit": false,
+          "pred": "Based on the `_redirect_method` in `_client.py`, here are the exact three status-code conditions under which the request method is changed to `GET`:\n\n1.  **Status Code 303 (See Other):**\n    *   **Condition:** The response status code is `303`.",
+          "ttft_ms": 528.8,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 12.652,
+          "dec_tok_s": 4.98
+        },
+        {
+          "id": "Q4_override_config",
+          "kind": "override",
+          "depth_pct": 33.6,
+          "hit": false,
+          "pred": "Based on the provided code, there are **no** integer values configured for `DEFAULT_MAX_REDIRECTS` or `DEFAULT_LIMITS`'s `max_keepalive_connections`.\n\nThe code snippet provided contains the following definitions:\n1.  `URLPattern` class\n2.  `is_ipv4_hostname`",
+          "ttft_ms": 520.9,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 12.6,
+          "dec_tok_s": 5.0
+        },
+        {
+          "id": "Q5_code_decoders",
+          "kind": "code_logic",
+          "depth_pct": 39.5,
+          "hit": false,
+          "pred": "Based on the code provided in `_decoders.py`:\n\n**The five keys in `SUPPORTED_DECODERS` are:**\n1. `\"gzip\"`\n2. `\"brotli\"`\n3. `\"zstandard\"`\n4. `\"deflate\"`\n5. `\"identity\"`\n\n**The pip",
+          "ttft_ms": 529.7,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 12.584,
+          "dec_tok_s": 5.01
+        },
+        {
+          "id": "Q6_code_models_charset_raise",
+          "kind": "code_logic",
+          "depth_pct": 56.0,
+          "hit": false,
+          "pred": "Based on the provided source code, here is the analysis:\n\n**1. What standard library module replaced `cgi.parse_header()` inside `_parse_content_type_charset`?**\n\nLooking at the provided code, the function `_parse_content_type_charset` is **not present** in the snippet. However, in the standard library",
+          "ttft_ms": 525.2,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 12.537,
+          "dec_tok_s": 5.03
+        },
+        {
+          "id": "Q7_override_multipart",
+          "kind": "override",
+          "depth_pct": 65.5,
+          "hit": false,
+          "pred": "Based on the provided source code, there is **no** class named `FileField` defined in `_multipart.py`.\n\nThe code contains the following definitions:\n*   `is_ipv4_hostname`\n*   `is_ipv6_hostname`\n*   `URLPattern` (class)\n\nTherefore, the",
+          "ttft_ms": 515.9,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 12.483,
+          "dec_tok_s": 5.05
+        },
+        {
+          "id": "Q8_code_httpcore_map",
+          "kind": "code_logic",
+          "depth_pct": 74.5,
+          "hit": false,
+          "pred": "Based on the analysis of the provided source code, here is the answer:\n\n### How `map_httpcore_exceptions()` populates `HTTPCORE_EXC_MAP`\n\nThe function `map_httpcore_exceptions()` acts as a decorator for exception classes. It works by:\n\n1.  **Retrieving the Map:**",
+          "ttft_ms": 525.7,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 12.354,
+          "dec_tok_s": 5.1
+        },
+        {
+          "id": "Q9_override_urlparse",
+          "kind": "override",
+          "depth_pct": 81.0,
+          "hit": false,
+          "pred": "There is no variable named `MAX_URL_LENGTH` assigned in the provided source code.\n\nThe code defines functions and classes (such as `URLPattern`, `is_ipv4_hostname`, `is_ipv6_hostname`), but it does not contain any assignment to a constant or variable named `MAX_URL_LENGTH`.",
+          "ttft_ms": 503.0,
+          "gen_tokens": 63,
+          "dec_tokens_timed": 62,
+          "dec_sec": 12.181,
+          "dec_tok_s": 5.09
+        },
+        {
+          "id": "Q10_code_utils_proxies",
+          "kind": "code_logic",
+          "depth_pct": 98.0,
+          "hit": false,
+          "pred": "Based on the provided source code, there is **no function named `get_environment_proxies()`** in `_utils.py`.\n\nThe code provided contains the following functions:\n*   `is_ipv4_hostname`\n*   `is_ipv6_hostname`\n*   `URLPattern` (class)\n*",
+          "ttft_ms": 526.7,
+          "gen_tokens": 64,
+          "dec_tokens_timed": 63,
+          "dec_sec": 12.358,
+          "dec_tok_s": 5.1
+        }
+      ],
+      "prefill_sec": 312.76,
+      "prefill_tok_s": 226.3
+    }
+  },
+  "total_benchmark_sec": 3010.2
+}

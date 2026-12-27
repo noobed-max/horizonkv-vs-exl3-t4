@@ -1,0 +1,236 @@
+{
+  "model": "r0b0tlab/Qwen3.8-27B-EXL3-4.00bpw",
+  "dflash2_model": "r0b0tlab/Qwen3.8-27B-DFlash2-EXL3-4.00bpw",
+  "hardware": "2x NVIDIA Tesla T4 (15 GiB each, sm_75, TP=2 native)",
+  "engine": "ExLlamaV3 v1.7.6",
+  "modes": {
+    "exl3_tp2_fp16kv": {
+      "mode": "exl3_tp2_fp16kv",
+      "cache_size": 65536,
+      "kv_bits": 16,
+      "draft_mode": "none",
+      "load_sec": 287.5,
+      "vram_alloc_mib": [
+        9254.0,
+        0.0
+      ],
+      "vram_peak_mib": [
+        9569.6,
+        0.0
+      ],
+      "short_256t": {
+        "prompt_tokens": 46,
+        "cached_tokens": 0,
+        "new_tokens": 256,
+        "ttft_ms": 425.6,
+        "prefill_sec": 0.368,
+        "prefill_tok_s": 125.0,
+        "gen_sec": 15.977,
+        "decode_tok_s": 16.02,
+        "text": "```python\n\"\"\"\nLRU Cache with O(1) get/put using a doubly linked list and hash map.\n\"\"\"\n\nfrom typing import Optional\n\n\nclass Node:\n    \"\"\"Doubly linked list node.\"\"\"\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: int, value: int):\n        self.key = key\n        self.value = value\n        self.prev: Optional[Node] = None\n        self.next: Optional[Node] = None\n\n\nclass LRUCache:\n    \"\"\"\n    LRU Cache with O(1) get and put operations.\n    \n    Uses a hash map for O(1) lookup and a doubly linked list for O(1)\n    insertion/deletion and maintaining order.\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        self.capacity = capacity\n        self.cache: dict[int, Node] = {}\n        \n        # Dummy head and tail nodes to simplify edge cases\n        self.head = Node(0, 0)  # dummy head\n        self.tail = Node"
+      },
+      "httpx_48k_hits": "4/5",
+      "httpx_48k": [
+        {
+          "id": "Q1_override_version",
+          "hit": true,
+          "prompt_tokens": 48154,
+          "cached_tokens": 0,
+          "new_tokens": 11,
+          "ttft_ms": 107169.7,
+          "prefill_sec": 107.068,
+          "prefill_tok_s": 449.8,
+          "gen_sec": 1.134,
+          "decode_tok_s": 9.7,
+          "text": "0.29.0-kagglet4"
+        },
+        {
+          "id": "Q4_override_config",
+          "hit": true,
+          "prompt_tokens": 48154,
+          "cached_tokens": 47104,
+          "new_tokens": 44,
+          "ttft_ms": 3344.0,
+          "prefill_sec": 3.226,
+          "prefill_tok_s": 325.4,
+          "gen_sec": 4.557,
+          "decode_tok_s": 9.66,
+          "text": "In `_config.py`:\n\n*   `DEFAULT_MAX_REDIRECTS` is set to **37**.\n*   `max_keepalive_connections` in `DEFAULT_LIMITS` is set to **43**."
+        },
+        {
+          "id": "Q7_override_sensitive",
+          "hit": true,
+          "prompt_tokens": 48144,
+          "cached_tokens": 47104,
+          "new_tokens": 42,
+          "ttft_ms": 13613.7,
+          "prefill_sec": 13.496,
+          "prefill_tok_s": 77.1,
+          "gen_sec": 4.258,
+          "decode_tok_s": 9.86,
+          "text": "The exact strings inside `SENSITIVE_HEADERS` in `_models.py` are:\n\n*   `\"authorization\"`\n*   `\"proxy-authorization\"`\n*   `\"x-kaggle-secret-token\"`"
+        },
+        {
+          "id": "Q10_override_multipart",
+          "hit": true,
+          "prompt_tokens": 48150,
+          "cached_tokens": 47104,
+          "new_tokens": 16,
+          "ttft_ms": 3180.1,
+          "prefill_sec": 3.065,
+          "prefill_tok_s": 341.3,
+          "gen_sec": 1.638,
+          "decode_tok_s": 9.77,
+          "text": "`CHUNK_SIZE = 96 * 1024`"
+        },
+        {
+          "id": "Q_long_code_explain",
+          "hit": false,
+          "prompt_tokens": 48180,
+          "cached_tokens": 47104,
+          "new_tokens": 256,
+          "ttft_ms": 3330.9,
+          "prefill_sec": 3.212,
+          "prefill_tok_s": 335.0,
+          "gen_sec": 27.187,
+          "decode_tok_s": 9.42,
+          "text": "Based on the provided source code for `httpx`, here is a detailed explanation of how redirects are handled in `_client.py` and how content decoders are registered in `_decoders.py`.\n\n### 1. Redirect Handling in `_client.py`\n\nRedirect handling is orchestrated by the `BaseClient` class (inherited by `Client` and `AsyncClient`). When a response indicates a redirect, the client constructs a new request using three specific helper methods: `_redirect_method`, `_redirect_headers`, and `_redirect_stream`.\n\n#### `_redirect_method`\nThis method determines the HTTP method for the new request based on the original request method and the response status code. It implements specific browser-compatible behaviors and RFC standards:\n\n*   **`codes.SEE_OTHER` (303):** If the original method is not `HEAD`, the method is changed to `GET`.\n*   **`codes.FOUND` (302):** If the original method is not `HEAD`, the method is changed to `GET` (mimicking browser behavior despite standards).\n*   **`codes.MOVED_PERMANENTLY` (301):** If the original method is `POST`, it is changed to `GET`.\n*   **"
+        }
+      ],
+      "batches": {
+        "B4": {
+          "batch_size": 4,
+          "total_new_tokens": 1024,
+          "wall_sec": 17.955,
+          "aggregate_tok_s": 57.03,
+          "per_user_tok_s": 14.86
+        },
+        "B8": {
+          "batch_size": 8,
+          "total_new_tokens": 2048,
+          "wall_sec": 20.913,
+          "aggregate_tok_s": 97.93,
+          "per_user_tok_s": 13.21
+        }
+      }
+    },
+    "exl3_tp2_q4kv_262k": {
+      "mode": "exl3_tp2_q4kv_262k",
+      "cache_size": 262144,
+      "kv_bits": 4,
+      "draft_mode": "none",
+      "load_sec": 113.7,
+      "vram_alloc_mib": [
+        9399.6,
+        0.0
+      ],
+      "vram_peak_mib": [
+        9710.8,
+        0.0
+      ],
+      "short_256t": {
+        "prompt_tokens": 46,
+        "cached_tokens": 0,
+        "new_tokens": 256,
+        "ttft_ms": 254.1,
+        "prefill_sec": 0.19,
+        "prefill_tok_s": 242.3,
+        "gen_sec": 16.593,
+        "decode_tok_s": 15.43,
+        "text": "```python\n\"\"\"\nLRU Cache with O(1) get/put using a doubly linked list and hash map.\n\"\"\"\n\nfrom __future__ import annotations\n\n\nclass _Node:\n    \"\"\"A node in the doubly linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int, value: int) -> None:\n        self.key = key\n        self.value = value\n        self.prev: _Node | None = None\n        self.next: _Node | None = None\n\n\nclass LRUCache:\n    \"\"\"\n    An LRU (Least Recently Used) cache with O(1) get and put operations.\n    \n    Uses a hash map for O(1) lookup and a doubly linked list to maintain\n    the order of usage (most recently used at the head, least recently used\n    at the tail).\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        self._capacity = capacity\n        self._cache: dict[int, _Node] = {}\n        # Dummy head"
+      },
+      "httpx_48k_hits": "4/5",
+      "httpx_48k": [
+        {
+          "id": "Q1_override_version",
+          "hit": true,
+          "prompt_tokens": 48154,
+          "cached_tokens": 0,
+          "new_tokens": 11,
+          "ttft_ms": 107134.0,
+          "prefill_sec": 107.054,
+          "prefill_tok_s": 449.8,
+          "gen_sec": 0.875,
+          "decode_tok_s": 12.57,
+          "text": "0.29.0-kagglet4"
+        },
+        {
+          "id": "Q4_override_config",
+          "hit": true,
+          "prompt_tokens": 48154,
+          "cached_tokens": 47104,
+          "new_tokens": 44,
+          "ttft_ms": 3386.5,
+          "prefill_sec": 3.286,
+          "prefill_tok_s": 319.5,
+          "gen_sec": 3.49,
+          "decode_tok_s": 12.61,
+          "text": "In `_config.py`:\n\n*   `DEFAULT_MAX_REDIRECTS` is set to **37**.\n*   `max_keepalive_connections` in `DEFAULT_LIMITS` is set to **43**."
+        },
+        {
+          "id": "Q7_override_sensitive",
+          "hit": true,
+          "prompt_tokens": 48144,
+          "cached_tokens": 47104,
+          "new_tokens": 42,
+          "ttft_ms": 14079.4,
+          "prefill_sec": 13.988,
+          "prefill_tok_s": 74.4,
+          "gen_sec": 3.215,
+          "decode_tok_s": 13.07,
+          "text": "The exact strings inside `SENSITIVE_HEADERS` in `_models.py` are:\n\n*   `\"authorization\"`\n*   `\"proxy-authorization\"`\n*   `\"x-kaggle-secret-token\"`"
+        },
+        {
+          "id": "Q10_override_multipart",
+          "hit": true,
+          "prompt_tokens": 48150,
+          "cached_tokens": 47104,
+          "new_tokens": 30,
+          "ttft_ms": 3206.6,
+          "prefill_sec": 3.113,
+          "prefill_tok_s": 336.0,
+          "gen_sec": 2.338,
+          "decode_tok_s": 12.83,
+          "text": "The `CHUNK_SIZE` defined on class `FileField` in `_multipart.py` is `96 * 1024`."
+        },
+        {
+          "id": "Q_long_code_explain",
+          "hit": false,
+          "prompt_tokens": 48180,
+          "cached_tokens": 47104,
+          "new_tokens": 256,
+          "ttft_ms": 3344.3,
+          "prefill_sec": 3.245,
+          "prefill_tok_s": 331.6,
+          "gen_sec": 20.75,
+          "decode_tok_s": 12.34,
+          "text": "Based on the provided source code for `httpx`, here is a detailed explanation of how redirects are handled in `_client.py` and how content decoders are registered in `_decoders.py`.\n\n### 1. Redirect Handling in `_client.py`\n\nThe `BaseClient` class (inherited by `Client` and `AsyncClient`) manages redirects through three specific helper methods: `_redirect_method`, `_redirect_headers`, and `_redirect_stream`. These are called by `_build_redirect_request` when a response indicates a redirect.\n\n#### `_redirect_method`\nThis method determines the HTTP method for the new redirect request based on the original request method and the response status code. It implements specific browser-compatible behaviors and RFC standards:\n\n*   **`codes.SEE_OTHER` (303):** If the original method is not `HEAD`, the method is changed to `GET`.\n*   **`codes.FOUND` (302):** If the original method is not `HEAD`, the method is changed to `GET` (mimicking browser behavior despite standards).\n*   **`codes.MOVED_PERMANENTLY` (301):** If the original method is `POST`, it is changed to `GET`.\n\n```python"
+        }
+      ],
+      "batches": {
+        "B4": {
+          "batch_size": 4,
+          "total_new_tokens": 1024,
+          "wall_sec": 18.456,
+          "aggregate_tok_s": 55.48,
+          "per_user_tok_s": 14.52
+        },
+        "B8": {
+          "batch_size": 8,
+          "total_new_tokens": 2048,
+          "wall_sec": 21.188,
+          "aggregate_tok_s": 96.66,
+          "per_user_tok_s": 13.06
+        }
+      }
+    },
+    "exl3_tp2_q4kv_mtp": {
+      "error": "Cache and draft cache must be same size",
+      "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/bench_exl3_t4.py\", line 456, in main\n    receipt[\"modes\"][mode_name] = bench_mode(\n                                  ~~~~~~~~~~^\n        mode_name, cache_size=cs, kv_bits=kvb, draft_mode=dm,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        base_ctx=base_ctx, questions=questions, run_batches=do_b,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/kaggle/working/bench_exl3_t4.py\", line 354, in bench_mode\n    gen = Generator(\n        model=model,\n    ...<6 lines>...\n        record_draft_stats=True,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/exllamav3/generator/generator.py\", line 281, in __init__\n    assert draft_cache.max_num_tokens == cache.max_num_tokens, \\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Cache and draft cache must be same size\n"
+    },
+    "exl3_tp2_q4kv_dflash2": {
+      "error": "CUDA out of memory. Tried to allocate 24.00 MiB. GPU 1 has a total capacity of 14.56 GiB of which 12.75 MiB is free. Process 424 has 104.00 MiB memory in use. Process 664 has 120.00 MiB memory in use. Process 2248 has 9.07 GiB memory in use. Including non-PyTorch memory, this process has 5.26 GiB memory in use. Of the allocated memory 5.10 GiB is allocated by PyTorch, and 34.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "traceback": "odel/model_tp.py\", line 686, in _load_tp\n    self.tp_worker_dispatch_wait_multi(self.active_devices, mp_model_append, (exported,))\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/exllamav3/model/model_tp.py\", line 332, in tp_worker_dispatch_wait_multi\n    return self.tp_worker_wait_multi(active_devices)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/exllamav3/model/model_tp.py\", line 307, in tp_worker_wait_multi\n    r.append(self.tp_worker_result(device))\n             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/exllamav3/model/model_tp.py\", line 273, in tp_worker_result\n    raise result\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 24.00 MiB. GPU 1 has a total capacity of 14.56 GiB of which 12.75 MiB is free. Process 424 has 104.00 MiB memory in use. Process 664 has 120.00 MiB memory in use. Process 2248 has 9.07 GiB memory in use. Including non-PyTorch memory, this process has 5.26 GiB memory in use. Of the allocated memory 5.10 GiB is allocated by PyTorch, and 34.85 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"
+    }
+  }
+}

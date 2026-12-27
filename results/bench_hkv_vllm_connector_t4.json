@@ -1,0 +1,158 @@
+{
+  "hkv_commit": "5ebf527",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "flash_decode_cuda": {
+    "compile_sec": 0.2,
+    "has_native_ext": true,
+    "hd128_q32_kv8_n1024": {
+      "max_abs_diff": 6e-06,
+      "cuda_us": 130.2,
+      "ref_us": 551.2,
+      "speedup_x": 4.23
+    },
+    "hd128_q32_kv8_n2048": {
+      "max_abs_diff": 7e-06,
+      "cuda_us": 290.2,
+      "ref_us": 1032.0,
+      "speedup_x": 3.56
+    },
+    "hd256_q24_kv4_n1024": {
+      "max_abs_diff": 0.0,
+      "cuda_us": 683.6,
+      "ref_us": 644.6,
+      "speedup_x": 0.94
+    }
+  },
+  "pytest_summary": {
+    "tests/test_flash_decode_cuda.py": {
+      "returncode": 0,
+      "elapsed_sec": 4.6,
+      "summary_tail": "..........                                                               [100%]\n10 passed in 2.52s"
+    },
+    "tests/test_vllm_connector.py": {
+      "returncode": 0,
+      "elapsed_sec": 8.5,
+      "summary_tail": ".......................                                                  [100%]\n23 passed in 6.58s"
+    }
+  },
+  "vllm_connector_cuda": {
+    "16K_27L": {
+      "num_tokens": 16384,
+      "num_layers": 27,
+      "latent_dim": 576,
+      "dtype": "float16",
+      "has_vllm_installed": false,
+      "save": {
+        "wall_sec": 4.182,
+        "save_tok_s": 3917.6,
+        "host_bytes": 0,
+        "nvme_mib": 267.93,
+        "dense_fp16_kv_mib": 486.0,
+        "peak_vram_mib": 50.28,
+        "rss_mib": 864.5
+      },
+      "full_restore": {
+        "matched_tokens": 16383,
+        "load_sec": 0.912,
+        "effective_gb_s": 0.52,
+        "gpu_kv_vram_mib": 498.63,
+        "peak_vram_mib": 576.38,
+        "needle_int8_cosine": 0.999974
+      },
+      "dc_box_demand": {
+        "matched_tokens": 16383,
+        "open_ms": 976.59,
+        "all_layers_query_ms": 561.73,
+        "per_layer_query_ms": 20.8,
+        "implied_lookup_only_tok_s": 1.78,
+        "gpu_vram_after_open_mib": 49.05,
+        "peak_vram_mib": 51.51,
+        "vram_compression_vs_full_restore_x": 10.2,
+        "host_bytes": 0,
+        "needle_hits": "27/27",
+        "mean_fetched_tokens": 694.0,
+        "mean_prune_ratio_pct": 94.95,
+        "pcie_mib_total": 14.444
+      }
+    },
+    "64K_27L": {
+      "num_tokens": 65536,
+      "num_layers": 27,
+      "latent_dim": 576,
+      "dtype": "float16",
+      "has_vllm_installed": false,
+      "save": {
+        "wall_sec": 12.78,
+        "save_tok_s": 5127.8,
+        "host_bytes": 0,
+        "nvme_mib": 1098.5,
+        "dense_fp16_kv_mib": 1944.0,
+        "peak_vram_mib": 50.28,
+        "rss_mib": 1098.3
+      },
+      "full_restore": {
+        "matched_tokens": 65535,
+        "load_sec": 3.591,
+        "effective_gb_s": 0.53,
+        "gpu_kv_vram_mib": 1956.63,
+        "peak_vram_mib": 2054.51,
+        "needle_int8_cosine": 0.999974
+      },
+      "dc_box_demand": {
+        "matched_tokens": 65535,
+        "open_ms": 793.18,
+        "all_layers_query_ms": 686.78,
+        "per_layer_query_ms": 25.44,
+        "implied_lookup_only_tok_s": 1.46,
+        "gpu_vram_after_open_mib": 49.38,
+        "peak_vram_mib": 51.9,
+        "vram_compression_vs_full_restore_x": 39.6,
+        "host_bytes": 0,
+        "needle_hits": "27/27",
+        "mean_fetched_tokens": 705.0,
+        "mean_prune_ratio_pct": 98.77,
+        "pcie_mib_total": 14.609
+      }
+    },
+    "128K_27L": {
+      "num_tokens": 131072,
+      "num_layers": 27,
+      "latent_dim": 576,
+      "dtype": "float16",
+      "has_vllm_installed": false,
+      "save": {
+        "wall_sec": 25.716,
+        "save_tok_s": 5097.0,
+        "host_bytes": 0,
+        "nvme_mib": 2205.92,
+        "dense_fp16_kv_mib": 3888.0,
+        "peak_vram_mib": 50.28,
+        "rss_mib": 1145.8
+      },
+      "full_restore": {
+        "matched_tokens": 131071,
+        "load_sec": 7.504,
+        "effective_gb_s": 0.51,
+        "gpu_kv_vram_mib": 3900.63,
+        "peak_vram_mib": 3998.6,
+        "needle_int8_cosine": 0.999974
+      },
+      "dc_box_demand": {
+        "matched_tokens": 131071,
+        "open_ms": 1106.92,
+        "all_layers_query_ms": 1058.5,
+        "per_layer_query_ms": 39.2,
+        "implied_lookup_only_tok_s": 0.94,
+        "gpu_vram_after_open_mib": 49.38,
+        "peak_vram_mib": 51.87,
+        "vram_compression_vs_full_restore_x": 79.0,
+        "host_bytes": 0,
+        "needle_hits": "27/27",
+        "mean_fetched_tokens": 705.0,
+        "mean_prune_ratio_pct": 99.41,
+        "pcie_mib_total": 14.131
+      }
+    }
+  }
+}

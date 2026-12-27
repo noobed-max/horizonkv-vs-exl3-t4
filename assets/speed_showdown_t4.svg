@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #f0f6fc; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; fill: #8b949e; }
+      .lbl { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; fill: #e6edf3; font-weight: 600; }
+      .val { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; }
+      .sec { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #8b949e; letter-spacing: 0.8px; }
+      .grid { stroke: #21262d; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect class="bg" width="960" height="460" rx="12"/>
+  <rect class="panel" x="20" y="18" width="920" height="424" rx="10"/>
+
+  <text class="title" x="46" y="54">Real Decode Throughput on 2× NVIDIA Tesla T4 (30 GiB Total VRAM)</text>
+  <text class="sub" x="46" y="76">Same hardware · Real Python repos (httpx + flask + HKV) · All numbers from verified JSON receipts</text>
+
+  <!-- Section A: 262K Context Head-to-Head (Scale: max 12 tok/s -> 540px width = 45 px per tok/s) -->
+  <text class="sec" x="46" y="112">260K–262K CONTEXT SHOWDOWN (3 FULL REPOS · SINGLE USER)</text>
+
+  <text class="lbl" x="46" y="142">ExLlamaV3 TP=2 + Q4 KV + DFlash2 (IN-VRAM, 8/8)</text>
+  <rect x="390" y="126" width="430" height="24" rx="5" fill="#58a6ff"/>
+  <text class="val" x="830" y="143" fill="#58a6ff">9.55 tok/s (25×)</text>
+
+  <text class="lbl" x="46" y="176">HorizonKV r=32 cached (NVMe, freezes 32t, 8/8)</text>
+  <rect x="390" y="160" width="209" height="24" rx="5" fill="#d29922"/>
+  <text class="val" x="609" y="177" fill="#d29922">4.65 tok/s</text>
+
+  <text class="lbl" x="46" y="210">HorizonKV r=1 honest (every-step NVMe, 3/3)</text>
+  <rect x="390" y="194" width="17" height="24" rx="4" fill="#3fb950"/>
+  <text class="val" x="417" y="211" fill="#3fb950">0.37 tok/s (0.17 @ 700K)</text>
+
+  <line class="grid" x1="46" y1="238" x2="914" y2="238"/>
+
+  <!-- Section B: Peak Throughput on 2x T4 (Scale: max 280 tok/s -> 460px width = 1.64 px per tok/s) -->
+  <text class="sec" x="46" y="264">PEAK SPEED CEILING ON THE SAME 2× T4s (EXLLAMAV3 v1.7.6 TP=2)</text>
+
+  <text class="lbl" x="46" y="294">Qwen3.6-35B-A3B MoE · Batched B=8 (Q4 KV)</text>
+  <rect x="390" y="278" width="456" height="24" rx="5" fill="#a371f7"/>
+  <text class="val" x="854" y="295" fill="#a371f7">277.8 t/s</text>
+
+  <text class="lbl" x="46" y="328">Qwen3.8-27B Dense · Batched B=8 (fp16/Q4 KV)</text>
+  <rect x="390" y="312" width="161" height="24" rx="5" fill="#79c0ff"/>
+  <text class="val" x="561" y="329" fill="#79c0ff">97.9 t/s</text>
+
+  <text class="lbl" x="46" y="362">Qwen3.6-35B-A3B MoE · 48K Context B=1 (MTP)</text>
+  <rect x="390" y="346" width="138" height="24" rx="5" fill="#d2a8ff"/>
+  <text class="val" x="538" y="363" fill="#d2a8ff">84.4 t/s</text>
+
+  <text class="lbl" x="46" y="396">Qwen3.8-27B Dense · Short B=1 (Q4 KV + DFlash2)</text>
+  <rect x="390" y="380" width="119" height="24" rx="5" fill="#58a6ff"/>
+  <text class="val" x="519" y="397" fill="#58a6ff">72.4 t/s (vs 3.8 t/s bnb)</text>
+</svg>
